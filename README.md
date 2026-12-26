@@ -7,7 +7,8 @@ Coursera peer-graded assignment: **Project: Building a Simple API with Copilot**
 ## Project layout
 
 - `UserManagementAPI/` — ASP.NET Core Web API with CRUD endpoints for users
-- `docs/COPILOT_ASSISTANCE.md` — how Microsoft Copilot supported scaffolding, enhancement, and testing
+- `docs/COPILOT_ASSISTANCE.md` — Activity 1: scaffolding and initial CRUD testing
+- `docs/COPILOT_DEBUGGING.md` — Activity 2: bugs found, fixes, and edge-case tests with Copilot
 
 ## Run locally
 

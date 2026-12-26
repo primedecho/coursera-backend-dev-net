@@ -1,13 +1,15 @@
+using UserManagementAPI.Middleware;
 using UserManagementAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Core API services (scaffolded with Microsoft Copilot guidance).
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IUserRepository, InMemoryUserRepository>();
 
 var app = builder.Build();
+
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 if (app.Environment.IsDevelopment())
 {

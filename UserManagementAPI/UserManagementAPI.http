@@ -30,3 +30,27 @@ Content-Type: application/json
 
 ### DELETE user
 DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+
+### Activity 2 — invalid email
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "fullName": "Bad Email User",
+  "email": "not-an-email",
+  "department": "QA"
+}
+
+### Activity 2 — duplicate email
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+
+{
+  "fullName": "Duplicate Jordan",
+  "email": "jordan.lee@techhive.internal",
+  "department": "Human Resources"
+}
+
+### Activity 2 — invalid user id
+GET {{UserManagementAPI_HostAddress}}/api/users/0
+Accept: application/json
