@@ -14,39 +14,37 @@ public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<Ex
         }
         catch (DuplicateEmailException ex)
         {
-            await WriteProblemAsync(context, HttpStatusCode.Conflict, ex.Message);
+            await WriteErrorAsync(context, HttpStatusCode.Conflict, ex.Message);
         }
         catch (UserDataStoreException ex)
         {
             logger.LogError(ex, "Data store failure during {Method} {Path}", context.Request.Method, context.Request.Path);
-            await WriteProblemAsync(context, HttpStatusCode.InternalServerError, "A data error occurred while processing the request.");
+            await WriteErrorAsync(context, HttpStatusCode.InternalServerError, "Internal server error.");
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Unhandled exception during {Method} {Path}", context.Request.Method, context.Request.Path);
-            await WriteProblemAsync(context, HttpStatusCode.InternalServerError, "An unexpected error occurred. Please try again later.");
+            await WriteErrorAsync(context, HttpStatusCode.InternalServerError, "Internal server error.");
         }
     }
 
-    private static async Task WriteProblemAsync(HttpContext context, HttpStatusCode statusCode, string detail)
+    private static async Task WriteErrorAsync(HttpContext context, HttpStatusCode statusCode, string message)
     {
         if (context.Response.HasStarted)
         {
             throw new InvalidOperationException("The response has already started.");
         }
 
-        context.Response.ContentType = "application/problem+json";
+        context.Response.ContentType = "application/json";
         context.Response.StatusCode = (int)statusCode;
 
-        var problem = new
+        var payload = new
         {
-            type = $"https://httpstatuses.com/{(int)statusCode}",
-            title = statusCode.ToString(),
+            error = message,
             status = (int)statusCode,
-            detail,
             traceId = context.TraceIdentifier
         };
 
-        await context.Response.WriteAsync(JsonSerializer.Serialize(problem));
+        await context.Response.WriteAsync(JsonSerializer.Serialize(payload));
     }
 }

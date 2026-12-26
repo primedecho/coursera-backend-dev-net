@@ -1,15 +1,34 @@
 @UserManagementAPI_HostAddress = http://localhost:5123
+@ApiToken = techhive-audit-token-dev
+@AuthHeader = Bearer {{ApiToken}}
+
+### Activity 3 — missing token (401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+
+### Activity 3 — invalid token (401)
+GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: Bearer invalid-token
+Accept: application/json
+
+### Activity 3 — trigger unhandled exception (500)
+GET {{UserManagementAPI_HostAddress}}/api/diagnostics/throw
+Authorization: {{AuthHeader}}
+Accept: application/json
 
 ### GET all users
 GET {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{AuthHeader}}
 Accept: application/json
 
 ### GET user by ID
 GET {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{AuthHeader}}
 Accept: application/json
 
 ### POST new user
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{AuthHeader}}
 Content-Type: application/json
 
 {
@@ -20,6 +39,7 @@ Content-Type: application/json
 
 ### PUT update user
 PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Authorization: {{AuthHeader}}
 Content-Type: application/json
 
 {
@@ -30,9 +50,11 @@ Content-Type: application/json
 
 ### DELETE user
 DELETE {{UserManagementAPI_HostAddress}}/api/users/2
+Authorization: {{AuthHeader}}
 
 ### Activity 2 — invalid email
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{AuthHeader}}
 Content-Type: application/json
 
 {
@@ -43,6 +65,7 @@ Content-Type: application/json
 
 ### Activity 2 — duplicate email
 POST {{UserManagementAPI_HostAddress}}/api/users
+Authorization: {{AuthHeader}}
 Content-Type: application/json
 
 {
@@ -53,4 +76,5 @@ Content-Type: application/json
 
 ### Activity 2 — invalid user id
 GET {{UserManagementAPI_HostAddress}}/api/users/0
+Authorization: {{AuthHeader}}
 Accept: application/json
